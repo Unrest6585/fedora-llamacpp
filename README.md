@@ -1,11 +1,11 @@
 # llama-cpp-vulkan
 
-Automated builds of [llama.cpp](https://github.com/ggerganov/llama.cpp) for Fedora 43, 44, 45, and rawhide, with the Vulkan GPU backend enabled. Tracks upstream stable releases and rebuilds automatically when a new one is published.
+Automated builds of [llama.cpp](https://github.com/ggml-org/llama.cpp) for Fedora 43, 44, 45, and rawhide, with the Vulkan GPU backend enabled. Tracks upstream stable releases and rebuilds automatically when a new one is published.
 
 ## Features
 
 - Vulkan backend enabled (`-DGGML_VULKAN=ON`) — runs on any Vulkan-capable GPU
-- Curl support for llama-server
+- HTTPS (OpenSSL) support for downloading models from Hugging Face (`-hf`)
 - Tracks upstream stable releases (`vX.Y.Z`), building the `bNNNN` build each release pins; packages are versioned after the release (e.g. `llama-cpp-0.7.0`)
 - Builds for Fedora 43, 44, 45, and rawhide simultaneously from a single SRPM
 
@@ -84,7 +84,7 @@ If you have supported AMD hardware and prefer the ROCm backend for better perfor
 
 ```bash
 # Install ROCm build dependencies
-sudo dnf install cmake gcc-c++ ninja-build rocm-hip-devel rocblas-devel libcurl-devel rpm-build rpmdevtools wget python3
+sudo dnf install cmake gcc-c++ ninja-build rocm-hip-devel rocblas-devel openssl-devel rpm-build rpmdevtools wget python3
 
 # Run the ROCm build script
 ./build-rocm.sh
@@ -96,7 +96,7 @@ sudo dnf install ~/rpmbuild/RPMS/x86_64/llama-cpp-rocm-*.rpm
 ## Build Dependencies (for local Vulkan builds)
 
 ```bash
-sudo dnf install cmake gcc-c++ ninja-build vulkan-devel glslang shaderc libcurl-devel
+sudo dnf install cmake gcc-c++ ninja-build vulkan-devel glslc spirv-headers-devel openssl-devel
 ```
 
 ## Upstream

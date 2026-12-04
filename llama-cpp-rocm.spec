@@ -19,7 +19,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  ninja-build
 BuildRequires:  rocm-hip-devel
 BuildRequires:  rocblas-devel
-BuildRequires:  libcurl-devel
+BuildRequires:  openssl-devel
 
 Requires:       %{name}-libs%{?_isa} = %{version}-%{release}
 
@@ -43,7 +43,7 @@ Shared libraries for llama.cpp, including the ROCm compute backend.
     -DGGML_HIP=ON \
     -DGGML_BACKEND_DL=ON \
     -DGGML_CPU_ALL_VARIANTS=ON \
-    -DLLAMA_CURL=ON \
+    -DLLAMA_OPENSSL=ON \
     -DLLAMA_BUILD_NUMBER=%{llama_build_number} \
     -DLLAMA_BUILD_COMMIT=%{version} \
     -DBUILD_SHARED_LIBS=ON \
